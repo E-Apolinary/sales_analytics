@@ -36,7 +36,11 @@ clean-targets:         # directories to be removed by `dbt clean`
 # using the `{{ config(...) }}` macro.
 
 models:
-  my_new_project:
+  sales_analytics:
     # Applies to all files under models/example/
-    example:
+    bronze:
+      +materialized: view
+    silver:
+      +materialized: view
+    gold:
       +materialized: table
