@@ -1,0 +1,14 @@
+sources:
+  - name: source
+    database: dbt_databricks
+    schema: source
+    tables:
+      - name: fact_sales
+      - name: fact_returns
+      - name: dim_customer
+      - name: dim_date
+      - name: dim_store
+      -  name: dim_product
+      
+      
+      
