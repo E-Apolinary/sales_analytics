@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: silver_store
+    description: Cleaned store dimension, one row per store
+    columns:
+      - name: store_key
+        tests: [unique, not_null]
+  - name: silver_date
+    description: Cleaned date dimension, one row per day
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+  - name: silver_product
+    description: Cleaned product dimension, one row per product
+    columns:
+      - name: product_key
+        tests: [unique, not_null]
+  - name: silver_customer
+    description: Cleaned customer dimension, one row per customer
+    columns:
+      - name: customer_key
+        tests: [unique, not_null]
+  - name: silver_sales
+    description: Cleaned sales fact
+    columns:
+      - name: sales_id
+        tests: [not_null]
+      - name: store_key
+        tests:
+          - relationships:
+              to: ref('silver_store')
+              field: store_key
+      - name: product_key
+        tests:
+          - relationships:
+              to: ref('silver_product')
+              field: product_key
+      - name: date_key
+        tests:
+          - relationships:
+              to: ref('silver_date')
+              field: date_key
+      - name: customer_key
+        tests:
+          - relationships:
+              to: ref('silver_customer')
+              field: customer_key
+  - name: silver_returns
+    description: Cleaned returns fact
+    columns:
+      - name: store_key
+        tests:
+          - relationships:
+              to: ref('silver_store')
+              field: store_key
+      - name: product_key
+        tests:
+          - relationships:
+              to: ref('silver_product')
+              field: product_key
+      - name: date_key
+        tests:
+          - relationships:
+              to: ref('silver_date')
+              field: date_key

@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: gold_fact_sales
+    description: Sales fact enriched with all dimension attributes, one row per sales line
+    columns:
+      - name: sales_id
+        tests: [not_null]
+      - name: store_key
+        tests:
+          - relationships:
+              to: ref('silver_store')
+              field: store_key
+      - name: product_key
+        tests:
+          - relationships:
+              to: ref('silver_product')
+              field: product_key
+
+  - name: gold_fact_returns
+    description: Returns fact enriched with dimension attributes
+    columns:
+      - name: product_key
+        tests:
+          - relationships:
+              to: ref('silver_product')
+              field: product_key
+
+  - name: gold_sales_by_month
+    columns:
+      - name: month_number
+        tests: [not_null]
+  - name: gold_sales_by_product
+    columns:
+      - name: product_key
+        tests: [unique, not_null]
+  - name: gold_sales_by_store
+    columns:
+      - name: store_key
+        tests: [unique, not_null]
+  - name: gold_product_performance
+    columns:
+      - name: product_key
+        tests: [unique, not_null]
+  - name: gold_kpi_summary
+    description: Single-row headline KPIs
