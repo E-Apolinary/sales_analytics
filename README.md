@@ -54,6 +54,11 @@ A scheduled dbt Cloud job runs `dbt build` (run + test) followed by
 warehouse and documentation current.
 
 ## Project structure
+models/
+source/ source definitions
+bronze/ raw pass-through views
+silver/ cleaned dimensions and facts
+gold/ fact tables and aggregated marts
 
 ## Author
 
