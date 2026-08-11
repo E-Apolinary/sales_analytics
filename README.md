@@ -60,6 +60,9 @@ bronze/ raw pass-through views
 silver/ cleaned dimensions and facts
 gold/ fact tables and aggregated marts
 
+## Data lineage
+<img width="1809" height="897" alt="image" src="https://github.com/user-attachments/assets/65fb6941-02f6-4dbc-9200-a27f105f3c10" />
+
 ## Author
 
 Built by Elias as a hands-on analytics engineering project.
