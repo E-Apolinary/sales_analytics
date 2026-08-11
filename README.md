@@ -1,15 +1,60 @@
-Welcome to your new dbt project!
+# Sales Analytics — dbt + Databricks
 
-### Using the starter project
+An end-to-end analytics engineering project: a dimensional data warehouse
+built with dbt on Databricks, following the medallion architecture
+(bronze → silver → gold), fully tested, documented, and deployed on a schedule.
 
-Try running the following commands:
-- dbt run
-- dbt test
+## Overview
 
+This project transforms raw retail sales and returns data into
+analysis-ready marts that answer key business questions:
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [dbt community](https://getdbt.com/community) to learn from other analytics engineers
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+- Revenue by month, store, and product
+- Best- and worst-performing stores and products
+- Return rates and most common return reasons
+- Headline KPIs (revenue, transactions, refund rate, net revenue)
+
+The gold marts feed a Tableau dashboard for visualization.
+
+## Architecture
+
+The project follows a three-layer medallion structure:
+
+- **Bronze** — raw source tables registered in dbt, materialized as views
+  with light 1:1 pass-through.
+- **Silver** — cleaned and standardized dimensions and facts: type casting,
+  trimming, renaming, deduplication.
+- **Gold** — business-ready star schema. A central sales fact joined to all
+  dimensions, plus purpose-built aggregated marts (sales by month/store/product,
+  returns analysis, KPI summary).
+
+Data flows: `sources → bronze → silver → gold`
+
+## Tech stack
+
+- **dbt** (dbt Cloud) — transformation, testing, documentation
+- **Databricks** (Unity Catalog, SQL warehouse) — data platform
+- **Git / GitHub** — version control with a branch → PR → merge workflow
+- **Tableau** — visualization
+
+## Data quality
+
+The project includes data tests covering:
+
+- `unique` and `not_null` on all dimension primary keys
+- `relationships` tests on every fact foreign key (referential integrity)
+- Aggregation integrity on the gold marts
+
+All tests pass on each production build.
+
+## Deployment
+
+A scheduled dbt Cloud job runs `dbt build` (run + test) followed by
+`dbt docs generate` against the production environment, keeping the
+warehouse and documentation current.
+
+## Project structure
+
+## Author
+
+Built by Elias as a hands-on analytics engineering project.
