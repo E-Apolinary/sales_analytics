@@ -10,7 +10,7 @@ cleaned AS (
         TRIM(department)                    AS department,
         TRIM(category)                      AS category,
         CAST(supplier_sk AS BIGINT)         AS supplier_key,
-        CAST(list_price AS DECIMAL(18,2))   AS list_price,
+        {{to_money('list_price') }}         AS list_price,
         LOWER(TRIM(uom))                    AS unit_of_measure
     FROM source
 )
