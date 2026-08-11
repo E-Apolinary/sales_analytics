@@ -64,3 +64,8 @@ models:
           - relationships:
               to: ref('silver_date')
               field: date_key
+      - name: sales_amount
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: true
